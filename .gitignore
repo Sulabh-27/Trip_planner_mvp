@@ -1,0 +1,45 @@
+# ----------------------------------------------------------------
+# Ignore everything by default
+# ----------------------------------------------------------------
+*
+
+# ----------------------------------------------------------------
+# But DO track the files and directories listed below
+# ----------------------------------------------------------------
+# Directories
+!agents/
+!config/
+!mcp_server/
+!scripts/
+!utils/
+
+# Files
+!main.py
+!requirements.txt
+!generate_itinerary.py
+
+# Also, track this .gitignore file itself
+!.gitignore
+
+
+# ----------------------------------------------------------------
+# Explicitly ignore common files and folders for clarity
+# (even though '*' already covers them)
+# ----------------------------------------------------------------
+# Python
+__pycache__/
+*.pyc
+
+# Environment & Credentials
+myenv/
+.venv
+.env
+.credentials/
+
+# Cache, logs, and outputs
+.cache/
+outputs/
+*.log
+
+# Data files
+*.json
