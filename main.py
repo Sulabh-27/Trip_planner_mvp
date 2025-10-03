@@ -81,7 +81,7 @@ if "trip" in st.session_state and st.button("🔎 Fetch Travel & Stay Options"):
 # Step 5: Research Agent → 2 Itineraries
 # -----------------------------
 if "options" in st.session_state:
-    st.header("Step 5: AI Itinerary Suggestions")
+    st.header("Step 4: AI Itinerary Suggestions")
     data = st.session_state["options"]
     itineraries = data.get("itineraries")
     results = data.get("results")
@@ -104,10 +104,17 @@ if "options" in st.session_state:
         col1, col2 = st.columns(2)
         with col1:
             st.subheader("💰 Cost Optimized")
-            st.json(itineraries.get("cost_efficient"))
+            cost_itinerary = itineraries.get("cost_efficient", {})
+            st.text_area("Cost Optimized Itinerary", value=cost_itinerary.get("summary", "No cost-optimized itinerary available."), height=300, key="cost_summary")
         with col2:
             st.subheader("⏱ Time Optimized")
-            st.json(itineraries.get("time_optimized"))
+            time_itinerary = itineraries.get("time_optimized", {})
+            st.text_area("Time Optimized Itinerary", value=time_itinerary.get("summary", "No time-optimized itinerary available."), height=300, key="time_summary")
+
+        # Show grouped options with highlights
+        st.subheader("📋 All Available Options")
+        grouped_options_text = itineraries.get("grouped_options_text", "No options available.")
+        st.text_area("Available Options", value=grouped_options_text, height=400, key="grouped_options")
 
         # Save out file (already saved by builder, but allow another save of just itineraries)
         saved_path = save_itineraries(itineraries, origin=trip.get("origin",""), destination=trip.get("destination",""))
